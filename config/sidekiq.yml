@@ -1,0 +1,9 @@
+---
+:verbose: false
+:concurrency: <%= ENV['SIDEKIQ_CONCURRENCY'] || 3 %>
+:logfile: ./log/sidekiq.log
+:queues:
+  - default
+  - mailer
+  - worker
+  - service

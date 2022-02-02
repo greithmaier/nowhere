@@ -1,0 +1,7 @@
+{
+  "environment": "production",
+  "port": 4000,
+  "daemonize": true,
+  "user": "deploy",
+  "address": "127.0.0.1"
+}

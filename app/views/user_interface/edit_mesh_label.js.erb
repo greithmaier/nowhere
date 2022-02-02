@@ -1,0 +1,10 @@
+$("#modal-window").find(".modal-content").html("<%= j render 'label' %>");
+$("#modal-window").modal('show');
+
+$('#id_cancel').off('click').on('click', app.onButtonClick);
+$('#id_update_label').on('click', () => {
+  let mesh_label = $('#meshlabel').val();
+  board.selectedObject.label = mesh_label;
+  board.saveMeshAndCloseModals();
+  board.selectedObject.markAsDeSelectedObject();
+});

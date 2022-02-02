@@ -1,0 +1,26 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: postgres
+  username: postgres
+  password:
+  pool: 10
+  connect_timeout: 1
+  checkout_timeout: 1
+  variables:
+    statement_timeout: <%= ENV["STATEMENT_TIMEOUT"] || "5s" %>
+
+development:
+  <<: *default
+  database: systembrett_development
+
+test:
+  <<: *default
+  database: systembrett_test
+
+production:
+  <<: *default
+  database: systembrett_production
+  username: postgres
+  password: <%= ENV['PSQL_PWD'] %>
+  host: <%= ENV['POSTGRES_HOST'] %>

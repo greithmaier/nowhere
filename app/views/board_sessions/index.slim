@@ -1,0 +1,22 @@
+-provide(:title, 'Systembrett - Sessions')
+
+= render 'layouts/header'
+
+.notice= notice
+.alert= alert
+
+.container
+  h2 Session - Übersicht
+  ul
+    - @board_sessions.each do |session|
+      li
+        = link_to("#{session.name} #{session.id}", board_session_path(session.id))
+        = ", "
+        = link_to("Löschen", board_session_path(session.id), method: :delete)
+
+  p= link_to('Neue Session', board_sessions_path, method: :post)
+
+  /! TODO: - bootstrap styles & classes for footer
+  /!       - evtl. können header & footer auch in application-layout und ausgeblendet werden bei 3d-Ansicht
+  /!       - custom.scss.css wird noch nicht geladen
+  /! = render 'layouts/footer'
