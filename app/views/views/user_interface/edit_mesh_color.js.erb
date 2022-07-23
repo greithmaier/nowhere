@@ -1,0 +1,15 @@
+$("#modal-window").find(".modal-content").html("<%= j render 'color' %>");
+$("#modal-window").modal('show');
+
+$("#colorpicker").spectrum({
+  color: app.originalColor.toString(16)
+});
+
+$('#id_cancel').off('click').on('click', app.onButtonClick);
+$('#id_update_color').on('click', () => {
+  board.modeRecolor = true;
+  let new_color = $('#colorpicker').val().substring(1);
+  app.updateMeshColor(parseInt(new_color, 16));
+  board.saveMeshAndCloseModals();
+  board.selectedObject.markAsDeSelectedObject();
+});

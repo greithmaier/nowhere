@@ -1,0 +1,18 @@
+.modal-header
+  h4.modal-title Neue Figur
+  button#id_cancel.btn-close[type="button" data-dismiss="modal"]
+.modal-body
+  /! @gr: die row will wohl ein partial werden und im edit-shape wiederverwendet
+  .row
+    - @figures.each do |figure|
+      .col-xl-4.col-lg-6
+        .card.figure-card.mb-3[class="#{figure == @selected_figure ? 'text-white bg-primary selected-figure' : ''}" id=figure.id]
+          .card-header= figure.name
+          .card-body.bg-white
+            - image_file = "#{figure.name}.png"
+            - if Rails.application.assets.find_asset(image_file)
+              = image_tag(image_file, class: 'card-img-top', id: "figure-#{figure.id}")
+            - else
+              p[id="figure-#{figure.id}"]= figure.name
+.modal-footer
+  button#id_create_mesh.btn.btn-primary Ok

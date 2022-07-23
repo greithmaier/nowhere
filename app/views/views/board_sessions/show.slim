@@ -1,0 +1,45 @@
+
+script#vertexShader type="x-shader/x-vertex"
+  |
+    varying vec3 vWorldPosition;
+
+    void main() {
+      vec4 worldPosition = modelMatrix * vec4( position, 1.0 );
+      vWorldPosition = worldPosition.xyz;
+
+      gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+    }
+
+script#fragmentShader type="x-shader/x-fragment"
+  |
+			uniform vec3 topColor;
+			uniform vec3 bottomColor;
+			uniform float offset;
+			uniform float exponent;
+
+			varying vec3 vWorldPosition;
+
+			void main() {
+				float h = normalize( vWorldPosition + offset ).y;
+				gl_FragColor = vec4( mix( bottomColor, topColor, max( pow( max( h, 0.0 ), exponent ), 0.0 ) ), 1.0 );
+      }
+
+-provide(:title, @board_session.name)
+
+= link_to new_mesh_path, remote: true, data_toggle: 'modal', data_target: '#modal-window' do
+  button.ui_button.button_top.btn.btn-primary Create
+
+= link_to board_sessions_path do
+  button#id_back.ui_button.button_bottom.btn.btn-secondary Back
+
+#toolbox
+
+#modal-window.modal.hide.fade[role="dialog" aria-hidden="true"]
+  .modal-dialog.modal-xl[role="document"]
+    .modal-content
+
+javascript:
+  window.initRenderer();
+  window.subscribeToBoardSessionChannel();
+
+    
