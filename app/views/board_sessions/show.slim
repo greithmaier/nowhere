@@ -1,10 +1,10 @@
 -provide(:title, @board_session.name)
 
 = link_to new_mesh_path, remote: true, data_toggle: 'modal', data_target: '#modal-window' do
-  button.ui_button.button_top.btn.btn-primary Create
+  button.ui_button.button_top.btn.btn-primary.btn-hidden Create
 
 = link_to board_sessions_path do
-  button#id_back.ui_button.button_bottom.btn.btn-secondary Back
+  button#id_back.ui_button.button_bottom.btn.btn-secondary.btn-hidden Back
 
 #toolbox
 

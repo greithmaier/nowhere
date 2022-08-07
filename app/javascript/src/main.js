@@ -12,7 +12,7 @@ let camera_x = -1400;
 let camera_y = 900;
 let camera_z = 1400;
 let max_viewing_distance = 10000;
-let background_color = 0xFFF7BF;
+let background_color = 0x000000;
 board.meshes = new Array();
 
 window.initRenderer = () => {
