@@ -99,15 +99,16 @@ function animation( time ) {
 
       mesh.position.x += mesh.speed_x;
       mesh.position.z += mesh.speed_z;
-
-      // @gr: better send in one request for all
       request_filter += 1;
-      if (request_filter % 100 == 0) {
+
+      if ((Math.abs(mesh.speed_x) > 0.1 || Math.abs(mesh.speed_z) > 0.1)) {
+
         board.action_cable.send({
           name: mesh.name,
           x: mesh.position.x,
           z: mesh.position.z
         });
+
       }
 
     });
