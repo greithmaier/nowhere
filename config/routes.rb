@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   mount ActionCable.server => '/cable'
   devise_for :users
 
-  root 'board_sessions#index'
+  root 'board_sessions#create'
 
   resources :three_d_figures, only: %i[index show]
   resources :board_sessions, only: %i[index show create destroy]
