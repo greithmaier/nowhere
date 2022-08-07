@@ -18,6 +18,8 @@ class BoardSessionsController < ApplicationController
   def create
     board_session = BoardSession.create(name: 'Demo Session')
 
+    board_session.initialize_game_board!
+
     current_user.board_sessions << board_session
 
     redirect_to board_session_path(board_session.id)

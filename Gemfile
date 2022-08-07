@@ -5,6 +5,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.0.0'
 
+gem 'awesome_print'
 gem 'bootsnap'
 gem 'devise'
 gem 'httparty'
