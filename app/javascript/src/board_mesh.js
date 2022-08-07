@@ -4,6 +4,8 @@ class BoardMesh extends THREE.Mesh {
   constructor(geometry, material) {
     super(geometry, material);
     this.isDraggable = true;
+    this.speed_x = 0;
+    this.speed_z = 0;
   }
 
   // send all positions & rotations back to backend

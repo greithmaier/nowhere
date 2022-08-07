@@ -11,6 +11,7 @@ let renderer;
 let camera_x = -1400;
 let camera_y = 900;
 let camera_z = 1400;
+let request_filter = 0;
 let max_viewing_distance = 10000;
 let background_color = 0x000000;
 board.meshes = new Array();
@@ -94,10 +95,21 @@ function animation( time ) {
   gfx.controls.update();
 
   if (board.meshes.length > 0) {
-
     $.each(board.meshes, function(_i, mesh) {
-      // or load everything from backend
-      //mesh.rotation.y = time / 25000;
+
+      mesh.position.x += mesh.speed_x;
+      mesh.position.z += mesh.speed_z;
+
+      // @gr: better send in one request for all
+      request_filter += 1;
+      if (request_filter % 100 == 0) {
+        board.action_cable.send({
+          name: mesh.name,
+          x: mesh.position.x,
+          z: mesh.position.z
+        });
+      }
+
     });
   }
 

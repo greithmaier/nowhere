@@ -1,7 +1,7 @@
 import consumer from "./consumer";
 
 window.subscribeToBoardSessionChannel = () => {
-  consumer.subscriptions.create(
+  board.action_cable = consumer.subscriptions.create(
     {
       channel: "BoardSessionChannel",
       board_session_id: util.getSessionIDfromURL()

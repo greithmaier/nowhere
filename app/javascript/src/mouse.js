@@ -93,9 +93,6 @@ app.onMouseClick = (event) => {
 
   // if the mouse was dragged before it was released, don't do anything
   let dragDistance = Math.sqrt(Math.pow(app.DragStartX - event.clientX, 2) + Math.pow(app.DragStartY - event.clientY, 2))
-  console.log("drag start x: ", app.DragStartX)
-  console.log("event x: ", event.clientX)
-  console.log("drag distance: ", dragDistance)
   if (app.MouseDragged && dragDistance > 15) {
     return
   }
