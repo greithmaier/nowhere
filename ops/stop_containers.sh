@@ -1,6 +1,6 @@
 #!/bin/bash
 
-docker stop systembrett
-docker stop postgres_systembrett
-docker stop redis_systembrett
-#docker stop sidekiq_systembrett
+docker stop nowhere
+docker stop postgres_nowhere
+docker stop redis_nowhere
+#docker stop sidekiq_nowhere

@@ -12,15 +12,15 @@ default: &default
 
 development:
   <<: *default
-  database: systembrett_development
+  database: nowhere_development
 
 test:
   <<: *default
-  database: systembrett_test
+  database: nowhere_test
 
 production:
   <<: *default
-  database: systembrett_production
+  database: nowhere_production
   username: postgres
   password: <%= ENV['PSQL_PWD'] %>
   host: <%= ENV['POSTGRES_HOST'] %>

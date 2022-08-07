@@ -2,7 +2,7 @@
 
 rm tmp/pids/server.pid
 
-docker rm systembrett
-docker rm postgres_systembrett
-docker rm redis_systembrett
-#docker rm sidekiq_systembrett
+docker rm nowhere
+docker rm postgres_nowhere
+docker rm redis_nowhere
+#docker rm sidekiq_nowhere

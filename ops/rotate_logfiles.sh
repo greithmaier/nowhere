@@ -1,2 +1,2 @@
-rm /srv/www/systembrett/log/production.log
-touch /srv/www/systembrett/log/production.log
+rm /srv/www/nowhere/log/production.log
+touch /srv/www/nowhere/log/production.log

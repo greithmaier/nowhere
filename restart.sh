@@ -1,4 +1,4 @@
-cd /srv/www/systembrett
+cd /srv/www/nowhere
 
 ops/stop_containers.sh $1
 ops/remove_containers_and_pid.sh $1
